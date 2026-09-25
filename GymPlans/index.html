@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GymPlans – galeria aplikacji treningowej na Androida stworzonej w .NET MAUI.">
+    <title>GymPlans – Galeria projektu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0d0d0f;
+            --panel: #151517;
+            --panel-soft: #1b1b1e;
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #f5f5f5;
+            --muted: #9b9b9f;
+            --accent: #ff3b16;
+            --accent-soft: rgba(255, 59, 22, 0.14);
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 50% 0%, rgba(255, 59, 22, 0.1), transparent 34rem),
+                var(--bg);
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            padding: 4.5rem 1.5rem 3.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .eyebrow {
+            margin: 0 0 0.75rem;
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0 0 1rem;
+            font-size: clamp(2.3rem, 6vw, 4.6rem);
+            letter-spacing: -0.06em;
+        }
+
+        .hero > p:not(.eyebrow) {
+            max-width: 720px;
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .project-summary {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.75rem;
+            max-width: 850px;
+            margin: 2rem auto 0;
+        }
+
+        .summary-item {
+            padding: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .summary-item strong,
+        .summary-item span { display: block; }
+
+        .summary-item strong { margin-bottom: 0.25rem; font-size: 1.05rem; }
+        .summary-item span { color: var(--muted); font-size: 0.85rem; }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            margin-top: 2rem;
+            padding: 0.7rem 1.35rem;
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .back-btn:hover,
+        .back-btn:focus-visible {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 5rem;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            background: var(--panel);
+            box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 59, 22, 0.6);
+        }
+
+        .gallery-item a { display: block; background: #080808; }
+
+        .gallery-item img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .caption { padding: 1.15rem 1.2rem 1.3rem; }
+
+        .caption h2 {
+            margin: 0 0 0.45rem;
+            font-size: 1.15rem;
+        }
+
+        .caption p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        @media (max-width: 640px) {
+            .hero { padding-top: 3rem; }
+            .project-summary { grid-template-columns: 1fr; }
+            .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; padding-inline: 0.75rem; }
+            .caption { padding: 0.8rem; }
+            .caption h2 { font-size: 0.95rem; }
+            .caption p { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <p class="eyebrow">Projekt własny / Android / .NET MAUI</p>
+        <h1>GymPlans</h1>
+        <p>Aplikacja treningowa do planowania ćwiczeń, prowadzenia aktywnych treningów i analizowania postępów. Poniżej prezentuję wybrane ekrany interfejsu aplikacji.</p>
+
+        <div class="project-summary" aria-label="Technologie projektu">
+            <div class="summary-item"><strong>.NET MAUI</strong><span>Aplikacja mobilna Android</span></div>
+            <div class="summary-item"><strong>Blazor Hybrid</strong><span>Współdzielony interfejs Razor</span></div>
+            <div class="summary-item"><strong>Lokalne dane</strong><span>Profile, plany i historia treningów</span></div>
+        </div>
+
+        <a class="back-btn" href="../index.html#projects">
+            <i class="fa-solid fa-arrow-left"></i> Wróć do portfolio
+        </a>
+    </header>
+
+    <main class="gallery">
+        <article class="gallery-item">
+            <a href="../assets/gymplans/gymplans-01.jpg" target="_blank" rel="noopener noreferrer"><img src="../assets/gymplans/gymplans-01.jpg" alt="GymPlans – ekran startowy z aktywnym treningiem"></a>
+            <div class="caption"><h2>Ekran startowy</h2><p>Aktywny trening, podsumowanie tygodnia, statystyki oraz ostatnie sesje.</p></div>
+        </article>
+
+        <article class="gallery-item">
+            <a href="../assets/gymplans/gymplans-02.jpg" target="_blank" rel="noopener noreferrer"><img src="../assets/gymplans/gymplans-02.jpg" alt="GymPlans – historia ćwiczenia i wykres postępu"></a>
+            <div class="caption"><h2>Historia ćwiczenia</h2><p>Najlepsza seria, e1RM, objętość i wykres wyników z ostatnich sesji.</p></div>
+        </article>
+
+        <article class="gallery-item">
+            <a href="../assets/gymplans/gymplans-03.jpg" target="_blank" rel="noopener noreferrer"><img src="../assets/gymplans/gymplans-03.jpg" alt="GymPlans – rozwinięta historia serii"></a>
+            <div class="caption"><h2>Szczegóły historii</h2><p>Rozwinięte sesje z rozpisanymi seriami roboczymi i parametrami treningu.</p></div>
+        </article>
+
+        <article class="gallery-item">
+            <a href="../assets/gymplans/gymplans-04.jpg" target="_blank" rel="noopener noreferrer"><img src="../assets/gymplans/gymplans-04.jpg" alt="GymPlans – ekran postępu"></a>
+            <div class="caption"><h2>Postęp</h2><p>Łączny wolumen, trendy z wybranego okresu i kluczowe statystyki treningowe.</p></div>
+        </article>
+
+        <article class="gallery-item">
+            <a href="../assets/gymplans/gymplans-05.jpg" target="_blank" rel="noopener noreferrer"><img src="../assets/gymplans/gymplans-05.jpg" alt="GymPlans – rekordy ćwiczeń"></a>
+            <div class="caption"><h2>Rekordy ćwiczeń</h2><p>Największy ciężar, najlepszy e1RM, powtórzenia i objętość dla ćwiczeń.</p></div>
+        </article>
+
+        <article class="gallery-item">
+            <a href="../assets/gymplans/gymplans-06.jpg" target="_blank" rel="noopener noreferrer"><img src="../assets/gymplans/gymplans-06.jpg" alt="GymPlans – profil użytkownika"></a>
+            <div class="caption"><h2>Profil i ustawienia</h2><p>Profil treningowy, baza ćwiczeń, plany, lokalne dane oraz ustawienia aplikacji.</p></div>
+        </article>
+
+        <article class="gallery-item">
+            <a href="../assets/gymplans/gymplans-07.jpg" target="_blank" rel="noopener noreferrer"><img src="../assets/gymplans/gymplans-07.jpg" alt="GymPlans – baza ćwiczeń"></a>
+            <div class="caption"><h2>Baza ćwiczeń</h2><p>Filtrowanie ćwiczeń według kategorii, historia, edycja i usuwanie pozycji.</p></div>
+        </article>
+
+        <article class="gallery-item">
+            <a href="../assets/gymplans/gymplans-08.jpg" target="_blank" rel="noopener noreferrer"><img src="../assets/gymplans/gymplans-08.jpg" alt="GymPlans – aktywny trening"></a>
+            <div class="caption"><h2>Aktywny trening</h2><p>Serie wstępne i robocze, ciężar, powtórzenia, notatki oraz oznaczanie wykonania.</p></div>
+        </article>
+    </main>
+</body>
+</html>
