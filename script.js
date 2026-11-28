@@ -31,10 +31,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Typing Effect ---
     const typingTextElement = document.getElementById('typing-text');
     const textsToType = [
-        "Backend API w C#",
-        "Aplikacje Blazor Web",
-        "Nowoczesne Strony WWW",
-        "Systemy WPF"
+        "Aplikacje biznesowe .NET",
+        "API i logikę biznesową C#",
+        "Systemy magazynowe WMS",
+        "Interfejsy webowe i desktopowe"
     ];
     let textIndex = 0;
     let charIndex = 0;
